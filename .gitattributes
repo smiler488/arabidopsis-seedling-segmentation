@@ -1,0 +1,5 @@
+# Preserve exact image and JSON bytes for the protocol SHA-256 checks.
+data/sample/** -text
+*.pt -text
+*.png -text
+*.jpg -text

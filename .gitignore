@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+weights/
+/results/manual/
+/results/retrained_row4/
+/results/reviewer_validation/fold_*/dataset/
+/results/reviewer_validation/submission/*.zip
+/results/reviewer_validation/submission/reviewer_letter.md
+/results/reviewer_validation/submission/reviewer_response_and_manuscript.md
