@@ -239,7 +239,7 @@ This table contains eight repeated observations of the same annotated plant. Pre
 
 ## Data availability
 
-{availability} From the supplied files, readers can regenerate all tables and figures, rerun inference and matching from the two final checkpoints, or retrain both folds from the pretrained checkpoint using the recorded protocol. The README provides the commands and software versions.
+{availability} The repository includes an end-to-end entry point for full-image segmentation, instance-mask and area export, and the prespecified validation. Readers can regenerate the figures and tables, retrain both folds from the source photographs and annotations, or rebuild the historical crop evaluation for audit. The README provides the commands and software versions.
 """
     (deliverables / "reviewer_response_and_manuscript.md").write_text(text, encoding="utf-8")
     letter = text.split("## Response to the reviewer, lines 208–230\n\n", 1)[1].split("\n## Replacement Methods", 1)[0]
@@ -272,7 +272,7 @@ py -3.14 scripts/yolo_seg/reviewer_validation.py --output results/retrained_row4
 py -3.14 scripts/yolo_seg/reviewer_report.py --output results/retrained_row4
 ```
 
-To rerun only inference and scoring with the supplied checkpoints, use `py -3.14 scripts/yolo_seg/reviewer_validation.py --rescore`. The training command uses CUDA device 0 by default. Set `--device cpu` for CPU execution. Numerical differences across software and hardware can occur.
+To rerun only scoring with the supplied checkpoints, use `py -3.14 scripts/yolo_seg/reviewer_validation.py --rescore`. For full-image segmentation together with study scoring and tables, use `py -3.14 scripts/yolo_seg/run_pipeline.py --output results/full_pipeline`. Add `--retrain` and choose a fresh output directory to train from source data first. The training command uses CUDA device 0 by default. Set `--device cpu` for CPU execution. Numerical differences across software and hardware can occur.
 
 ## Environment used
 
@@ -286,8 +286,10 @@ def package(output, deliverables):
         for stem in SEEDLING_IMAGES:
             for p in SAMPLE.glob(f"{stem}.*"):
                 bundle.write(p, p.relative_to(root))
-        for p in (ROOT.parent / "annotations.py", ROOT / "prepare_dataset.py", WEIGHTS,
-                  ROOT / "reviewer_validation.py", Path(__file__)):
+        for p in (ROOT.parent / "annotations.py", ROOT.parent / "process_seedlings.py",
+                  ROOT / "prepare_dataset.py", WEIGHTS, ROOT / "train.py", ROOT / "evaluate.py",
+                  ROOT / "segment_image.py", ROOT / "run_pipeline.py", ROOT / "reviewer_validation.py",
+                  Path(__file__)):
             bundle.write(p, p.resolve().relative_to(root))
         for stem in SEEDLING_IMAGES:
             fold = output / f"holdout_{stem}"

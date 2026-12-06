@@ -17,7 +17,7 @@ py -3.14 scripts/yolo_seg/reviewer_validation.py --output results/retrained_row4
 py -3.14 scripts/yolo_seg/reviewer_report.py --output results/retrained_row4
 ```
 
-To rerun only inference and scoring with the supplied checkpoints, use `py -3.14 scripts/yolo_seg/reviewer_validation.py --rescore`. The training command uses CUDA device 0 by default. Set `--device cpu` for CPU execution. Numerical differences across software and hardware can occur.
+To rerun only scoring with the supplied checkpoints, use `py -3.14 scripts/yolo_seg/reviewer_validation.py --rescore`. For full-image segmentation together with study scoring and tables, use `py -3.14 scripts/yolo_seg/run_pipeline.py --output results/full_pipeline`. Add `--retrain` and choose a fresh output directory to train from source data first. The training command uses CUDA device 0 by default. Set `--device cpu` for CPU execution. Numerical differences across software and hardware can occur.
 
 ## Environment used
 
